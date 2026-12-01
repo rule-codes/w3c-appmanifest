@@ -1,0 +1,12 @@
+# .github/metadata.yaml
+description: "Swift implementation of the W3C Web Application Manifest: manifest members, encoded to and decoded from JSON."
+topics:
+  - standards
+  - w3c
+  - web-app-manifest
+  - pwa
+  - json
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: standards

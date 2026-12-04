@@ -17,7 +17,9 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/rule-codes/w3c", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-5646", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-8259", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
     ],
     targets: [
         .target(
@@ -25,7 +27,9 @@ let package = Package(
             dependencies: [
                 .product(name: "W3C", package: "w3c"),
                 .product(name: "RFC 3986", package: "ietf-rfc-3986"),
+                .product(name: "RFC 5646", package: "ietf-rfc-5646"),
                 .product(name: "RFC 8259", package: "ietf-rfc-8259"),
+                .product(name: "RFC 9110", package: "ietf-rfc-9110"),
             ]
         ),
         .testTarget(

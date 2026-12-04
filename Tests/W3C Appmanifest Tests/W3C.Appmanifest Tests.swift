@@ -24,7 +24,11 @@ extension `W3C.Appmanifest Tests` {
         try IETF.RFC.`3986`.URI(text)
     }
 
-    static func manifest() throws(IETF.RFC.`3986`.Error) -> W3C.Appmanifest {
+    static func tag(_ text: String) throws(IETF.RFC.`5646`.Error) -> IETF.RFC.`5646`.Tag {
+        try IETF.RFC.`5646`.Tag(text)
+    }
+
+    static func manifest(lang: IETF.RFC.`5646`.Tag) throws(IETF.RFC.`3986`.Error) -> W3C.Appmanifest {
         try W3C.Appmanifest(
             name: "Example App",
             shortName: "Example",
@@ -45,7 +49,7 @@ extension `W3C.Appmanifest Tests` {
             ],
             themeColor: "#336699",
             backgroundColor: "white",
-            lang: "en-US",
+            lang: lang,
             dir: .ltr
         )
     }
@@ -62,14 +66,14 @@ extension `W3C.Appmanifest Tests`.Test.Unit {
 
     @Test
     func `a manifest with icons encodes to the expected JSON`() throws {
-        let manifest = try `W3C.Appmanifest Tests`.manifest()
+        let manifest = try `W3C.Appmanifest Tests`.manifest(lang: `W3C.Appmanifest Tests`.tag("en-US"))
         #expect(`W3C.Appmanifest Tests`.text(manifest) == `W3C.Appmanifest Tests`.json)
     }
 
     @Test
     func `the encoded JSON decodes back to the same manifest`() throws {
         let decoded = try `W3C.Appmanifest Tests`.parse(`W3C.Appmanifest Tests`.json)
-        let expected = try `W3C.Appmanifest Tests`.manifest()
+        let expected = try `W3C.Appmanifest Tests`.manifest(lang: `W3C.Appmanifest Tests`.tag("en-US"))
         #expect(decoded == expected)
     }
 
@@ -93,7 +97,8 @@ extension `W3C.Appmanifest Tests`.Test.Unit {
 
     @Test
     func `the media type is application manifest json`() {
-        #expect(W3C.Appmanifest.mediaType == "application/manifest+json")
+        #expect(W3C.Appmanifest.mediaType == IETF.RFC.`9110`.MediaType("application", "manifest+json"))
+        #expect(W3C.Appmanifest.mediaType.description == "application/manifest+json")
     }
 }
 
@@ -131,6 +136,19 @@ extension `W3C.Appmanifest Tests`.Test.`Edge Case` {
             icons: [.init(src: try `W3C.Appmanifest Tests`.uri("/c.png"))]
         )
         #expect(decoded == expected)
+    }
+
+    @Test
+    func `a lang that is not a valid language tag is absent`() throws {
+        let decoded = try `W3C.Appmanifest Tests`.parse(#"{"name":"App","lang":"en_US!"}"#)
+        #expect(decoded == W3C.Appmanifest(name: "App"))
+    }
+
+    @Test
+    func `a lang is kept as the tag it parses to`() throws {
+        let decoded = try `W3C.Appmanifest Tests`.parse(#"{"lang":"en-us"}"#)
+        #expect(decoded.lang == (try `W3C.Appmanifest Tests`.tag("en-US")))
+        #expect(`W3C.Appmanifest Tests`.text(decoded) == #"{"lang":"en-US"}"#)
     }
 
     @Test

@@ -1,4 +1,5 @@
 public import RFC_3986
+import RFC_5646
 public import RFC_8259
 public import W3C
 
@@ -29,8 +30,8 @@ extension W3C.Appmanifest {
     /// Reads a manifest from a JSON value.
     ///
     /// Unknown members are ignored. A known member whose value has the wrong JSON type,
-    /// is not one of its allowed keywords, or is not a valid URI reference where one is
-    /// required, is treated as absent.
+    /// is not one of its allowed keywords, is not a valid URI reference where one is
+    /// required, or is not a valid language tag where one is required, is treated as absent.
     public init(_ value: IETF.RFC.`8259`.Value) throws(Error) {
         guard let object = value.object else { throw .notObject }
         self.init(
@@ -45,7 +46,7 @@ extension W3C.Appmanifest {
             icons: object["icons"]?.array?.compactMap(Icon.init) ?? [],
             themeColor: object["theme_color"]?.string,
             backgroundColor: object["background_color"]?.string,
-            lang: object["lang"]?.string,
+            lang: Self.tag(object["lang"]?.string),
             dir: Self.keyword(object["dir"])
         )
     }
@@ -66,7 +67,7 @@ extension W3C.Appmanifest {
         }
         object["theme_color"] = themeColor.map { .string($0) }
         object["background_color"] = backgroundColor.map { .string($0) }
-        object["lang"] = lang.map { .string($0) }
+        object["lang"] = lang.map { .string($0.value) }
         object["dir"] = dir.map(\.json)
         return .object(object)
     }
@@ -125,6 +126,15 @@ extension W3C.Appmanifest {
         guard let text = value?.string else { return nil }
         do throws(IETF.RFC.`3986`.Error) {
             return try IETF.RFC.`3986`.URI(text)
+        } catch {
+            return nil
+        }
+    }
+
+    static func tag(_ text: String?) -> IETF.RFC.`5646`.Tag? {
+        guard let text else { return nil }
+        do throws(IETF.RFC.`5646`.Error) {
+            return try IETF.RFC.`5646`.Tag(text)
         } catch {
             return nil
         }

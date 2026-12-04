@@ -1,4 +1,6 @@
 public import RFC_3986
+public import RFC_5646
+public import RFC_9110
 public import W3C
 
 extension W3C {
@@ -43,7 +45,7 @@ extension W3C {
         public var backgroundColor: String?
 
         /// The `lang` member, as a language tag.
-        public var lang: String?
+        public var lang: IETF.RFC.`5646`.Tag?
 
         /// The `dir` member.
         public var dir: Direction?
@@ -60,7 +62,7 @@ extension W3C {
             icons: [Icon] = [],
             themeColor: String? = nil,
             backgroundColor: String? = nil,
-            lang: String? = nil,
+            lang: IETF.RFC.`5646`.Tag? = nil,
             dir: Direction? = nil
         ) {
             self.name = name
@@ -83,5 +85,41 @@ extension W3C {
 extension W3C.Appmanifest {
 
     /// The manifest's media type, `application/manifest+json`.
-    public static let mediaType: String = "application/manifest+json"
+    public static let mediaType = IETF.RFC.`9110`.MediaType("application", "manifest+json")
+}
+
+extension W3C.Appmanifest {
+
+    @available(*, deprecated, message: "pass lang as an IETF.RFC.`5646`.Tag")
+    public init(
+        name: String? = nil,
+        shortName: String? = nil,
+        description: String? = nil,
+        id: IETF.RFC.`3986`.URI? = nil,
+        startURL: IETF.RFC.`3986`.URI? = nil,
+        scope: IETF.RFC.`3986`.URI? = nil,
+        display: Display? = nil,
+        orientation: Orientation? = nil,
+        icons: [Icon] = [],
+        themeColor: String? = nil,
+        backgroundColor: String? = nil,
+        lang: String?,
+        dir: Direction? = nil
+    ) {
+        self.init(
+            name: name,
+            shortName: shortName,
+            description: description,
+            id: id,
+            startURL: startURL,
+            scope: scope,
+            display: display,
+            orientation: orientation,
+            icons: icons,
+            themeColor: themeColor,
+            backgroundColor: backgroundColor,
+            lang: Self.tag(lang),
+            dir: dir
+        )
+    }
 }

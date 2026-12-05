@@ -1,6 +1,6 @@
-public import RFC_3986
-public import RFC_5646
-public import RFC_9110
+public import IETF_RFC_3986
+public import IETF_RFC_5646
+public import IETF_RFC_9110
 public import W3C
 
 extension W3C {

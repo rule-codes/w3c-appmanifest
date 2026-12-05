@@ -1,6 +1,6 @@
-public import RFC_3986
-import RFC_5646
-public import RFC_8259
+public import IETF_RFC_3986
+import IETF_RFC_5646
+public import IETF_RFC_8259
 public import W3C
 
 extension W3C.Appmanifest {

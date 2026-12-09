@@ -1,6 +1,6 @@
 # w3c-appmanifest
 
-Use this package when you need to write or read a web application manifest, the JSON file that the W3C Web Application Manifest defines. Start from `W3C.Appmanifest`, write it with `W3C.Appmanifest.serialize(_:options:)` and read it with `W3C.Appmanifest.parse(_:)`. Serve the file as `W3C.Appmanifest.mediaType`, the `IETF.RFC.`9110`.MediaType` `application/manifest+json`. The URL members `id`, `start_url`, `scope` and each icon's `src` are `IETF.RFC.`3986`.URI` values from swift-rfc-3986, and `lang` is an `IETF.RFC.`5646`.Tag` from swift-rfc-5646. JSON goes through swift-rfc-8259; `W3C.Appmanifest.value` and `W3C.Appmanifest.init(_:)` convert to and from its `IETF.RFC.`8259`.Value`.
+Use this package when you need to write or read a web application manifest, the JSON file that the W3C Web Application Manifest defines. Start from `W3C.Appmanifest`, write it with `W3C.Appmanifest.serialize(_:options:)` and read it with `W3C.Appmanifest.parse(_:)`. Serve the file as `W3C.Appmanifest.mediaType`, the `IETF.RFC.`9110`.MediaType` `application/manifest+json`. The URL members `id`, `start_url`, `scope` and each icon's `src` are `IETF.RFC.`3986`.URI` values from ietf-rfc-3986, and `lang` is an `IETF.RFC.`5646`.Tag` from ietf-rfc-5646. JSON goes through ietf-rfc-8259; `W3C.Appmanifest.value` and `W3C.Appmanifest.init(_:)` convert to and from its `IETF.RFC.`8259`.Value`.
 
 ## Laws
 

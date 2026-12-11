@@ -5,7 +5,6 @@ public import W3C
 
 extension W3C.Appmanifest {
 
-    /// Reads a manifest from JSON text.
     public static func parse(_ bytes: [Byte]) throws(Error) -> Self {
         let value: IETF.RFC.`8259`.Value
         do throws(IETF.RFC.`8259`.Error) {
@@ -16,7 +15,6 @@ extension W3C.Appmanifest {
         return try Self(value)
     }
 
-    /// Writes a manifest as JSON text.
     public static func serialize(
         _ manifest: Self,
         options: IETF.RFC.`8259`.Encode.Options = IETF.RFC.`8259`.Encode.Options()
@@ -27,11 +25,6 @@ extension W3C.Appmanifest {
 
 extension W3C.Appmanifest {
 
-    /// Reads a manifest from a JSON value.
-    ///
-    /// Unknown members are ignored. A known member whose value has the wrong JSON type,
-    /// is not one of its allowed keywords, is not a valid URI reference where one is
-    /// required, or is not a valid language tag where one is required, is treated as absent.
     public init(_ value: IETF.RFC.`8259`.Value) throws(Error) {
         guard let object = value.object else { throw .notObject }
         self.init(
@@ -51,7 +44,6 @@ extension W3C.Appmanifest {
         )
     }
 
-    /// The manifest as a JSON object, with only the members that are present.
     public var value: IETF.RFC.`8259`.Value {
         var object = IETF.RFC.`8259`.Object()
         object["name"] = name.map { .string($0) }
@@ -75,11 +67,6 @@ extension W3C.Appmanifest {
 
 extension W3C.Appmanifest.Icon {
 
-    /// Reads an icon from a JSON value.
-    ///
-    /// Returns nil when the value is not an object, has no `src` that is a valid URI
-    /// reference, or has a `purpose` member with no known keyword. Unknown `sizes`
-    /// tokens and `purpose` keywords are dropped.
     public init?(_ value: IETF.RFC.`8259`.Value) {
         guard let object = value.object, let src = W3C.Appmanifest.uri(object["src"]) else { return nil }
         var purpose: [Purpose] = []
@@ -101,7 +88,6 @@ extension W3C.Appmanifest.Icon {
         )
     }
 
-    /// The icon as a JSON object, with only the members that are present.
     public var value: IETF.RFC.`8259`.Value {
         var object: IETF.RFC.`8259`.Object = ["src": .string(src.value)]
         if !sizes.isEmpty {

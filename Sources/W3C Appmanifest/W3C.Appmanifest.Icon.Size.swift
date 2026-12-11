@@ -2,8 +2,7 @@ public import W3C
 
 extension W3C.Appmanifest.Icon {
 
-    /// One entry of an icon's `sizes` member: `any`, or a width and height in pixels.
-    public enum Size: Sendable, Hashable {
+    @frozen public enum Size: Sendable, Hashable {
 
         case any
 
@@ -13,7 +12,6 @@ extension W3C.Appmanifest.Icon {
 
 extension W3C.Appmanifest.Icon.Size {
 
-    /// Reads one token: `any`, or two positive integers without leading zeros joined by `x` or `X`.
     public init?(_ token: Substring) {
         if W3C.Appmanifest.lowercased(token) == "any" {
             self = .any
@@ -28,7 +26,6 @@ extension W3C.Appmanifest.Icon.Size {
         self = .pixels(width: width, height: height)
     }
 
-    /// The token as it is written in the `sizes` member.
     public var token: String {
         switch self {
         case .any:

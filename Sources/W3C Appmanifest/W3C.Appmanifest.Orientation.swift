@@ -2,8 +2,7 @@ public import W3C
 
 extension W3C.Appmanifest {
 
-    /// An orientation lock type, the value of the `orientation` member.
-    public enum Orientation: String, Sendable, Hashable, CaseIterable {
+    @frozen public enum Orientation: String, Sendable, Hashable, CaseIterable {
 
         case any
 

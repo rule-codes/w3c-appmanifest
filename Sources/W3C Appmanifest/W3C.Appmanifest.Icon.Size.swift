@@ -13,7 +13,7 @@ extension W3C.Appmanifest.Icon {
 extension W3C.Appmanifest.Icon.Size {
 
     public init?(_ token: Substring) {
-        if W3C.Appmanifest.lowercased(token) == "any" {
+        if Self.isAny(token) {
             self = .any
             return
         }
@@ -34,6 +34,13 @@ extension W3C.Appmanifest.Icon.Size {
         case .pixels(let width, let height):
             return "\(width)x\(height)"
         }
+    }
+
+    private static func isAny(_ token: Substring) -> Bool {
+        token.utf8.count == 3
+            && zip(token.utf8, "any".utf8).allSatisfy { byte, expected in
+                ((0x41...0x5A).contains(byte) ? byte + 0x20 : byte) == expected
+            }
     }
 
     private static func dimension(_ digits: Substring) -> Int? {

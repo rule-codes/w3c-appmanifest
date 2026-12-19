@@ -1,3 +1,4 @@
+import IANA_Media_Types
 public import IETF_RFC_3986
 public import IETF_RFC_5646
 public import IETF_RFC_9110
@@ -67,7 +68,7 @@ extension W3C {
 
 extension W3C.Appmanifest {
 
-    public static let mediaType = IETF.RFC.`9110`.MediaType("application", "manifest+json")
+    public static let mediaType = IETF.RFC.`9110`.MediaType.webManifest
 }
 
 extension W3C.Appmanifest {

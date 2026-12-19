@@ -1,3 +1,4 @@
+import IANA_Media_Types
 import Testing
 import W3C_Appmanifest
 
@@ -97,7 +98,7 @@ extension `W3C.Appmanifest Tests`.Test.Unit {
 
     @Test
     func `the media type is application manifest json`() {
-        #expect(W3C.Appmanifest.mediaType == IETF.RFC.`9110`.MediaType("application", "manifest+json"))
+        #expect(W3C.Appmanifest.mediaType == .webManifest)
         #expect(W3C.Appmanifest.mediaType.description == "application/manifest+json")
     }
 }

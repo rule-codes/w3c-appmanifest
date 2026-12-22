@@ -2,7 +2,7 @@ public import W3C
 
 extension W3C.Appmanifest {
 
-    @frozen public enum Orientation: String, Sendable, Hashable, CaseIterable {
+    @frozen public enum Orientation: String, Hashable, CaseIterable {
 
         case any
 

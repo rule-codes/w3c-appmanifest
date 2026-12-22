@@ -3,7 +3,7 @@ public import W3C
 
 extension W3C.Appmanifest {
 
-    @frozen public struct Icon: Sendable, Hashable {
+    @frozen public struct Icon: Hashable {
 
         public var src: IETF.RFC.`3986`.URI
 

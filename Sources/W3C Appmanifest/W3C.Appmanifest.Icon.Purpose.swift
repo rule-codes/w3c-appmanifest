@@ -2,7 +2,7 @@ public import W3C
 
 extension W3C.Appmanifest.Icon {
 
-    @frozen public enum Purpose: String, Sendable, Hashable, CaseIterable {
+    @frozen public enum Purpose: String, Hashable, CaseIterable {
 
         case monochrome
 

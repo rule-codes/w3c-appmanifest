@@ -2,10 +2,12 @@ import IANA_Media_Types
 public import IETF_RFC_3986
 public import IETF_RFC_5646
 public import IETF_RFC_9110
+import Product_Macro
 public import W3C
 
 extension W3C {
 
+    @Memberwise
     @frozen public struct Appmanifest: Hashable {
 
         public var name: String?
@@ -24,7 +26,7 @@ extension W3C {
 
         public var orientation: Orientation?
 
-        public var icons: [Icon]
+        public var icons: [Icon] = []
 
         public var themeColor: String?
 
@@ -33,36 +35,6 @@ extension W3C {
         public var lang: IETF.RFC.`5646`.Tag?
 
         public var dir: Direction?
-
-        public init(
-            name: String? = nil,
-            shortName: String? = nil,
-            description: String? = nil,
-            id: IETF.RFC.`3986`.URI? = nil,
-            startURL: IETF.RFC.`3986`.URI? = nil,
-            scope: IETF.RFC.`3986`.URI? = nil,
-            display: Display? = nil,
-            orientation: Orientation? = nil,
-            icons: [Icon] = [],
-            themeColor: String? = nil,
-            backgroundColor: String? = nil,
-            lang: IETF.RFC.`5646`.Tag? = nil,
-            dir: Direction? = nil
-        ) {
-            self.name = name
-            self.shortName = shortName
-            self.description = description
-            self.id = id
-            self.startURL = startURL
-            self.scope = scope
-            self.display = display
-            self.orientation = orientation
-            self.icons = icons
-            self.themeColor = themeColor
-            self.backgroundColor = backgroundColor
-            self.lang = lang
-            self.dir = dir
-        }
     }
 }
 

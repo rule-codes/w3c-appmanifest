@@ -165,3 +165,56 @@ extension `W3C.Appmanifest Tests`.Test.`Edge Case` {
         }
     }
 }
+
+extension `W3C.Appmanifest Tests`.Test.`Edge Case` {
+
+    @Test(arguments: [
+        ("any", W3C.Appmanifest.Icon.Size.any),
+        ("ANY", .any),
+        ("16x16", .pixels(width: 16, height: 16)),
+        ("9X10", .pixels(width: 9, height: 10)),
+        ("ani", nil),
+        ("anyy", nil),
+        ("16", nil),
+        ("x16", nil),
+        ("16x", nil),
+        ("16x16x16", nil),
+        ("016x16", nil),
+        ("16x0", nil),
+        ("-1x16", nil),
+        ("16x1a", nil),
+        ("16x\u{0661}", nil),
+        ("16x1\u{0661}", nil),
+        ("1x99999999999999999999", nil),
+    ])
+    func `a size is any or two numbers that do not start with zero`(token: String, size: W3C.Appmanifest.Icon.Size?) {
+        #expect(W3C.Appmanifest.Icon.Size(token[...]) == size)
+    }
+
+    @Test
+    func `ASCII whitespace of every kind separates sizes and purposes`() throws {
+        let decoded = try `W3C.Appmanifest Tests`.parse(
+            #"{"icons":[{"src":"/a.png","sizes":" 1x1\t2x2\n3x3\r4x4\f5x5 ","purpose":"any\tmonochrome"}]}"#
+        )
+        let icon = W3C.Appmanifest.Icon(
+            src: try `W3C.Appmanifest Tests`.uri("/a.png"),
+            sizes: (1...5).map { .pixels(width: $0, height: $0) },
+            purpose: [.any, .monochrome]
+        )
+        #expect(decoded.icons == [icon])
+    }
+
+    @Test
+    func `an icon whose purpose is only whitespace is kept without a purpose`() throws {
+        let decoded = try `W3C.Appmanifest Tests`.parse(#"{"icons":[{"src":"/a.png","purpose":" "}]}"#)
+        #expect(decoded.icons == [.init(src: try `W3C.Appmanifest Tests`.uri("/a.png"))])
+    }
+
+    @Test
+    func `keywords are matched without ASCII case only`() throws {
+        let decoded = try `W3C.Appmanifest Tests`.parse(
+            #"{"display":"MINIMAL-UI","orientation":"Portrait-Secondary","dir":"\u212Atr"}"#
+        )
+        #expect(decoded == W3C.Appmanifest(display: .minimalUI, orientation: .portraitSecondary))
+    }
+}

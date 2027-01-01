@@ -18,7 +18,7 @@ extension W3C.Appmanifest {
     public static func serialize(
         _ manifest: Self,
         options: IETF.RFC.`8259`.Encode.Options = IETF.RFC.`8259`.Encode.Options()
-    ) -> [UInt8] {
+    ) -> [Byte] {
         IETF.RFC.`8259`.Encode.encode(manifest.value, options: options)
     }
 }

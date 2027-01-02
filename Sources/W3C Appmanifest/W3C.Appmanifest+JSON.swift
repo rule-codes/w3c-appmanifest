@@ -52,15 +52,15 @@ extension W3C.Appmanifest {
         object["id"] = id.map { .string($0.value) }
         object["start_url"] = startURL.map { .string($0.value) }
         object["scope"] = scope.map { .string($0.value) }
-        object["display"] = display.map(\.json)
-        object["orientation"] = orientation.map(\.json)
+        object["display"] = display.map { $0.json }
+        object["orientation"] = orientation.map { $0.json }
         if !icons.isEmpty {
-            object["icons"] = .array(IETF.RFC.`8259`.Array(icons.map(\.value)))
+            object["icons"] = .array(IETF.RFC.`8259`.Array(icons.map { $0.value }))
         }
         object["theme_color"] = themeColor.map { .string($0) }
         object["background_color"] = backgroundColor.map { .string($0) }
         object["lang"] = lang.map { .string($0.value) }
-        object["dir"] = dir.map(\.json)
+        object["dir"] = dir.map { $0.json }
         return .object(object)
     }
 }
@@ -91,11 +91,11 @@ extension W3C.Appmanifest.Icon {
     public var value: IETF.RFC.`8259`.Value {
         var object: IETF.RFC.`8259`.Object = ["src": .string(src.value)]
         if !sizes.isEmpty {
-            object["sizes"] = .string(sizes.map(\.token).joined(separator: " "))
+            object["sizes"] = .string(sizes.map { $0.token }.joined(separator: " "))
         }
         object["type"] = type.map { .string($0) }
         if !purpose.isEmpty {
-            object["purpose"] = .string(purpose.map(\.rawValue).joined(separator: " "))
+            object["purpose"] = .string(purpose.map { purpose in purpose.rawValue }.joined(separator: " "))
         }
         return .object(object)
     }
